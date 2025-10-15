@@ -1,4 +1,6 @@
-export const languages = ["es", "en"] as const;
-export type Lang = (typeof languages)[number];
+export type Lang = "en" | "es" | "fr"; // Add your supported language codes here
+
+export const languages: Lang[] = ["en", "es", "fr"];
 
 export const defaultLang: Lang = "es";
+

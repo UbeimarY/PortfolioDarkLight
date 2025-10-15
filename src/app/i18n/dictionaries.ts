@@ -146,6 +146,63 @@ const dictionaries: Record<Lang, Dictionary> = {
     },
     switcher: { label: "Language", es: "Spanish", en: "English" },
   },
+  fr: {
+    intro:
+      "Je m'appelle Sunil Kumar, designer autodidacte de logos/marques avec plus de 4 ans d'expérience dans la création de marques modernes, épurées et minimalistes qui laissent une impression durable.",
+    sections: {
+      interests: {
+        title: "Intérêts",
+        items: ["🎮 Jeux vidéo", "📽️ Cinéma", "✈️ Voyager"],
+      },
+      experience: {
+        freelance: {
+          title: "Freelance",
+          role: "Designer de logo/marque",
+          period: "2021 - présent",
+          bullets: [
+            "Travail sur divers projets de logos et d'identité de marque.",
+            "Collaboration avec des clients de plusieurs pays.",
+            "Développement d'un ensemble de compétences polyvalentes en design.",
+            "Adaptation à des défis et exigences uniques.",
+          ],
+        },
+        meetzed: {
+          title: "Meetzed",
+          role: "Designer graphique",
+          period: "2020 - 2021",
+          bullets: [
+            "Collaboration : Soutien au designer principal sur les projets.",
+            "Branding : Création d'identités de marque uniques.",
+            "Outils : Utilisation d'Illustrator, Photoshop et InDesign.",
+          ],
+        },
+      },
+      designTools: "Outils de conception",
+      education: {
+        highSchool: {
+          title: "Lycée",
+          field: "Humanités",
+          location: "Delhi Cantonment, Inde",
+          period: "2017",
+        },
+        diploma: {
+          title: "Diplôme",
+          field: "Animation et Design Graphique",
+          location: "Delhi, Inde",
+          period: "2017 - 18",
+        },
+        graduation: {
+          title: "Diplôme universitaire",
+          field: "Licence en Beaux-Arts",
+          location: "IGNOU Delhi, Inde",
+          period: "2017 - 21",
+        },
+      },
+      editingTools: "Outils d'édition",
+      languages: "Langues",
+    },
+    switcher: { label: "Langue", es: "Espagnol", en: "Anglais" },
+  },
 };
 
 export async function getDictionary(lang: Lang): Promise<Dictionary> {

@@ -1,7 +1,22 @@
-"use client";
-import { useEffect, useState } from "react";
-export default function ThemeToggle(){
-  const [t,setT] = useState<"dark"|"light">("dark");
-  useEffect(()=>{ const s = localStorage.getItem("theme") as "dark"|"light"|null; const prefer = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light":"dark"; const initial = s ?? prefer; setT(initial); document.documentElement.setAttribute("data-theme", initial); },[]);
-  return <button onClick={()=>{ const n = t==="dark"?"light":"dark"; setT(n); document.documentElement.setAttribute("data-theme", n); localStorage.setItem("theme", n); }}>{t==="dark"?"Modo Light":"Modo Dark"}</button>;
+'use client';
+import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
+
+export default function ThemeToggle() {
+  const { theme, setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  if (!mounted) return null;
+
+  const isDark = (theme ?? resolvedTheme) === 'dark';
+
+  return (
+    <button
+      aria-label="Cambiar tema"
+      className="fixed top-6 left-6 z-50 ui-switch border border-[color:var(--chip-divider)] bg-[color:var(--bg)] text-[color:var(--text)]"
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
+    >
+      {isDark ? 'Light' : 'Dark'}
+    </button>
+  );
 }

@@ -1,28 +1,55 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+@reference "tailwindcss";
+
 
 :root {
-  --background: #ffffff;
-  --foreground: #1d1d1d;
-  --grey: #757575;
+  --bg: #0b0b0b;
+  --card: #1b1b1b;
+  --text: #ffffff;
+  --muted: #a3a3a3;
+
+  --pill-bg: #101010;
+  --pill-text: #ffffff;
+
+  --chip-divider: rgba(255,255,255,.14);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-grey: var(--grey);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.light {
+  
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1b1b1b;
+  --muted: #5f6368;
+
+  --pill-bg: #efeff1;
+  --pill-text: #1b1b1b;
+
+  --chip-divider: rgba(0,0,0,.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000000;
-    --foreground: #1d1d1d;
-    --grey: #757575;
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); }
+
+
+@layer components {
+  .ui-container {
+    @apply container mt-20 grid grid-cols-12 gap-6;
   }
+
+  .ui-card {
+    background: var(--card);
+    @apply rounded-2xl shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)];
+  }
+
+  .ui-pill {
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    @apply rounded-lg px-4 py-2 text-sm font-semibold inline-flex items-center;
+  }
+
+  .ui-card-head { @apply flex items-center justify-between; }
+  .ui-title-lg { color: var(--text); @apply text-3xl font-extrabold; }
+  .ui-switch { @apply px-3 py-2 rounded-lg text-sm font-bold transition-colors; }
 }
 
-body {
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.ui-muted { color: var(--muted); }

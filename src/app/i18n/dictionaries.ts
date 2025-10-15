@@ -1,3 +1,4 @@
+
 import { Lang, defaultLang } from "./config";
 
 type ExperienceItem = {
@@ -14,6 +15,18 @@ type EducationItem = {
   period: string;
 };
 
+type PortfolioLink = {
+  label: string;
+  href: string;
+  icon?: string; 
+};
+
+type DetailsItem = {
+  text: string;
+  icon?: string; 
+  href?: string; 
+};
+
 export type Dictionary = {
   intro: string;
   sections: {
@@ -27,6 +40,16 @@ export type Dictionary = {
     };
     editingTools: string;
     languages: string;
+
+   
+    portfolio: {
+      title: string;
+      links: PortfolioLink[];
+    };
+    details: {
+      title: string;
+      items: DetailsItem[];
+    };
   };
   switcher: { label: string; es: string; en: string };
 };
@@ -86,6 +109,31 @@ const dictionaries: Record<Lang, Dictionary> = {
       },
       editingTools: "Herramientas de edición",
       languages: "Idiomas",
+
+      // NUEVO
+      portfolio: {
+        title: "Portfolio",
+        links: [
+          { label: "Bento", href: "https://bento.me/youruser", icon: "🟦" },
+          { label: "Behance", href: "https://behance.net/youruser", icon: "🅱️" },
+          { label: "Instagram", href: "https://instagram.com/youruser", icon: "📸" },
+          { label: "Youtube", href: "https://youtube.com/@youruser", icon: "▶️" },
+          { label: "Dribbble", href: "https://dribbble.com/youruser", icon: "🏀" },
+        ],
+      },
+      details: {
+        title: "Detalles",
+        items: [
+          { icon: "🧑🏻‍🦱", text: "26 years" }, 
+          {
+            icon: "✉️",
+            text: "iamsunilfreelancer.com",
+            href: "https://iamsunilfreelancer.com",
+          },
+          { icon: "📞", text: "+91 9899052055", href: "tel:+919899052055" },
+          { icon: "🇮🇳", text: "India" },
+        ],
+      },
     },
     switcher: { label: "Idioma", es: "Español", en: "Inglés" },
   },
@@ -143,65 +191,33 @@ const dictionaries: Record<Lang, Dictionary> = {
       },
       editingTools: "Editing Tools",
       languages: "Languages",
+
+      
+      portfolio: {
+        title: "Portfolio",
+        links: [
+          { label: "Bento", href: "https://bento.me/youruser", icon: "🟦" },
+          { label: "Behance", href: "https://behance.net/youruser", icon: "🅱️" },
+          { label: "Instagram", href: "https://instagram.com/youruser", icon: "📸" },
+          { label: "Youtube", href: "https://youtube.com/@youruser", icon: "▶️" },
+          { label: "Dribbble", href: "https://dribbble.com/youruser", icon: "🏀" },
+        ],
+      },
+      details: {
+        title: "Details",
+        items: [
+          { icon: "🧑🏻‍🦱", text: "26 years" },
+          {
+            icon: "✉️",
+            text: "iamsunilfreelancer.com",
+            href: "https://iamsunilfreelancer.com",
+          },
+          { icon: "📞", text: "+91 9899052055", href: "tel:+919899052055" },
+          { icon: "🇮🇳", text: "India" },
+        ],
+      },
     },
     switcher: { label: "Language", es: "Spanish", en: "English" },
-  },
-  fr: {
-    intro:
-      "Je m'appelle Sunil Kumar, designer autodidacte de logos/marques avec plus de 4 ans d'expérience dans la création de marques modernes, épurées et minimalistes qui laissent une impression durable.",
-    sections: {
-      interests: {
-        title: "Intérêts",
-        items: ["🎮 Jeux vidéo", "📽️ Cinéma", "✈️ Voyager"],
-      },
-      experience: {
-        freelance: {
-          title: "Freelance",
-          role: "Designer de logo/marque",
-          period: "2021 - présent",
-          bullets: [
-            "Travail sur divers projets de logos et d'identité de marque.",
-            "Collaboration avec des clients de plusieurs pays.",
-            "Développement d'un ensemble de compétences polyvalentes en design.",
-            "Adaptation à des défis et exigences uniques.",
-          ],
-        },
-        meetzed: {
-          title: "Meetzed",
-          role: "Designer graphique",
-          period: "2020 - 2021",
-          bullets: [
-            "Collaboration : Soutien au designer principal sur les projets.",
-            "Branding : Création d'identités de marque uniques.",
-            "Outils : Utilisation d'Illustrator, Photoshop et InDesign.",
-          ],
-        },
-      },
-      designTools: "Outils de conception",
-      education: {
-        highSchool: {
-          title: "Lycée",
-          field: "Humanités",
-          location: "Delhi Cantonment, Inde",
-          period: "2017",
-        },
-        diploma: {
-          title: "Diplôme",
-          field: "Animation et Design Graphique",
-          location: "Delhi, Inde",
-          period: "2017 - 18",
-        },
-        graduation: {
-          title: "Diplôme universitaire",
-          field: "Licence en Beaux-Arts",
-          location: "IGNOU Delhi, Inde",
-          period: "2017 - 21",
-        },
-      },
-      editingTools: "Outils d'édition",
-      languages: "Langues",
-    },
-    switcher: { label: "Langue", es: "Espagnol", en: "Anglais" },
   },
 };
 

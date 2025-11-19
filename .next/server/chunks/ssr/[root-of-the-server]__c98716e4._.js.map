@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
+    {"offset": {"line": 15, "column": 0}, "map": {"version":3,"sources":["file:///D:/example-portfolio/src/app/i18n/config.ts"],"sourcesContent":["export const languages = ['es', 'en'] as const;\r\nexport type Lang = typeof languages[number];\r\nexport const defaultLang: Lang = 'es';"],"names":[],"mappings":";;;;;;AAAO,MAAM,YAAY;IAAC;IAAM;CAAK;AAE9B,MAAM,cAAoB","debugId":null}},
+    {"offset": {"line": 30, "column": 0}, "map": {"version":3,"sources":["file:///D:/example-portfolio/src/app/page.tsx"],"sourcesContent":["\r\nimport { redirect } from 'next/navigation';\r\nimport { defaultLang } from './i18n/config';\r\n\r\nexport default function Home() {\r\n  redirect(`/${defaultLang}`);\r\n}"],"names":[],"mappings":";;;;AACA;AAAA;AACA;;;AAEe,SAAS;IACtB,IAAA,iMAAQ,EAAC,CAAC,CAAC,EAAE,2IAAW,EAAE;AAC5B","debugId":null}}]
+}
